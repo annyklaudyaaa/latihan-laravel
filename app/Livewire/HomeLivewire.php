@@ -19,13 +19,15 @@ class HomeLivewire extends Component
     {
         $todos = Todo::where('user_id', $this->auth->id)->orderBy('created_at', 'desc')->get();
         $data = [
-            'todos' => $todos
+            'todos' => $todos,
         ];
+
         return view('livewire.home-livewire', $data);
     }
 
     // Add Todo
     public $addTodoTitle;
+
     public $addTodoDescription;
 
     public function addTodo()
@@ -52,14 +54,17 @@ class HomeLivewire extends Component
 
     // Edit Todo
     public $editTodoId;
+
     public $editTodoTitle;
+
     public $editTodoIsFinished;
+
     public $editTodoDescription;
 
     public function prepareEditTodo($id)
     {
         $todo = Todo::where('id', $id)->first();
-        if (!$todo) {
+        if (! $todo) {
             return;
         }
 
@@ -80,8 +85,9 @@ class HomeLivewire extends Component
         ]);
 
         $todo = Todo::where('id', $this->editTodoId)->first();
-        if (!$todo) {
+        if (! $todo) {
             $this->addError('editTodoTitle', 'Data todo tidak tersedia.');
+
             return;
         }
         $todo->title = $this->editTodoTitle;
@@ -95,13 +101,15 @@ class HomeLivewire extends Component
 
     // Delete Todo
     public $deleteTodoId;
+
     public $deleteTodoTitle;
+
     public $deleteTodoConfirmTitle;
 
     public function prepareDeleteTodo($id)
     {
         $todo = Todo::where('id', $id)->first();
-        if (!$todo) {
+        if (! $todo) {
             return;
         }
 
@@ -114,6 +122,7 @@ class HomeLivewire extends Component
     {
         if ($this->deleteTodoConfirmTitle !== $this->deleteTodoTitle) {
             $this->addError('deleteTodoConfirmTitle', 'Judul konfirmasi tidak sesuai dengan judul todo yang akan dihapus.');
+
             return;
         }
 

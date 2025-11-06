@@ -9,7 +9,9 @@ use Livewire\Component;
 class AuthRegisterLivewire extends Component
 {
     public $name;
+
     public $email;
+
     public $password;
 
     public function register()

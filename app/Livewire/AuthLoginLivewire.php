@@ -8,6 +8,7 @@ use Livewire\Component;
 class AuthLoginLivewire extends Component
 {
     public $email;
+
     public $password;
 
     public function login()
@@ -18,7 +19,7 @@ class AuthLoginLivewire extends Component
         ]);
 
         // Periksa apakah pengguna berhasil login
-        if (!Auth::attempt(['email' => $this->email, 'password' => $this->password])) {
+        if (! Auth::attempt(['email' => $this->email, 'password' => $this->password])) {
             // Jika login gagal
             $this->addError('email', 'Email atau kata sandi salah.');
         }

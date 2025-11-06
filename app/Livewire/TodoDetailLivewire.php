@@ -13,6 +13,7 @@ class TodoDetailLivewire extends Component
     use WithFileUploads;
 
     public $todo;
+
     public $auth;
 
     public function mount()
@@ -21,7 +22,7 @@ class TodoDetailLivewire extends Component
 
         $todo_id = request()->route('todo_id');
         $targetTodo = Todo::where('id', $todo_id)->first();
-        if (!$targetTodo) {
+        if (! $targetTodo) {
             return redirect()->route('app.home');
         }
 
@@ -51,7 +52,7 @@ class TodoDetailLivewire extends Component
             $userId = $this->auth->id;
             $dateNumber = now()->format('YmdHis');
             $extension = $this->editCoverTodoFile->getClientOriginalExtension();
-            $filename = $userId . '_' . $dateNumber . '.' . $extension;
+            $filename = $userId.'_'.$dateNumber.'.'.$extension;
             $path = $this->editCoverTodoFile->storeAs('covers', $filename, 'public');
             $this->todo->cover = $path;
             $this->todo->save();
